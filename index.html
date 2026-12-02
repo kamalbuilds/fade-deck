@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fade — pitch</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --line:#232833; --fg:#e8eaf0; --mute:#8b93a5;
+    --hl:#97fce3; --lt:#a78bfa; --acc:#5eead4; --good:#34d399; --bad:#f87171;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"SF Pro",system-ui,sans-serif}
+  .slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:9vh 8vw;border-bottom:1px solid var(--line);scroll-snap-align:start;position:relative}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{overflow-y:scroll}
+  .num{position:absolute;top:22px;right:28px;color:var(--mute);font:600 12px/1 ui-monospace,monospace;opacity:.6}
+  h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.02em;max-width:15ch}
+  h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.015em;max-width:26ch;margin-bottom:22px}
+  h2 em{font-style:normal;color:var(--acc)}
+  .sub{color:var(--mute);font-size:clamp(14px,1.4vw,17px);max-width:52ch;margin-top:16px}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;margin-bottom:26px}
+  .mark svg{width:26px;height:26px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:1000px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:1000px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+  .card h3 svg{width:14px;height:14px;flex:none}
+  .big{font:700 clamp(26px,3vw,40px)/1.05 ui-monospace,"SF Mono",monospace;letter-spacing:-.01em}
+  .card p{color:var(--mute);font-size:13px;margin-top:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;font:600 11.5px/1.4 ui-monospace,monospace;color:var(--mute)}
+  .chip svg{width:12px;height:12px}
+  .chip.hl{color:var(--hl);border-color:#1e4d42}
+  .chip.lt{color:var(--lt);border-color:#3d3560}
+  table{border-collapse:collapse;width:100%;max-width:1000px;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel);color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+  td.me{background:rgba(94,234,212,.07);border-color:#1e4d42}
+  .src{color:#5b6474;font-size:11px;margin-top:18px;max-width:72ch}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;max-width:1000px}
+  .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .step b{display:block;font-size:13px;margin-bottom:4px}
+  .step span{color:var(--mute);font-size:12px}
+  .step .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#000;
+    font:700 11px/20px ui-monospace,monospace;justify-content:center;margin-bottom:8px}
+  .arrow{align-self:center;color:#3a4152;font-size:18px}
+  .quote{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:#c9cfdb;font-size:14px;max-width:60ch}
+  .quote small{display:block;color:var(--mute);margin-top:6px;font-size:11px}
+  .nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:9}
+  .nav a{width:8px;height:8px;border-radius:50%;background:#39404e;display:block}
+  .nav a.on{background:var(--acc)}
+  .foot{position:absolute;bottom:18px;left:8vw;color:#4d5566;font-size:11.5px;display:flex;gap:14px}
+  .good{color:var(--good)} .bad{color:var(--bad)} .dim{color:var(--mute)}
+  @media(max-width:700px){.slide{padding:8vh 6vw}.nav{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"></nav>
+
+<!-- 1 HERO -->
+<section class="slide" id="s1"><span class="num">01</span>
+  <div class="mark">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-8 4 5 7-11" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="2" r="2" fill="#5eead4"/></svg>
+    FADE
+  </div>
+  <h1>The arena where perp traders prove it. Anyone can copy the winners.</h1>
+  <p class="sub">The first cross-venue verified leaderboard with copy execution built in. One signature delegates trade-only execution with a capped mandate. Funds never leave the user's wallet. Every rank recomputes from public fills, so the proof is public too.</p>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="chip hl"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>HYPERLIQUID · live</div>
+    <div class="chip lt"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>LIGHTER · live</div>
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>MORE VENUES · adapter-ready</div>
+  </div>
+  <div class="foot"><span>fade</span><span>@kamalbuilds</span><span>Kamal, founder</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" id="s2"><span class="num">02</span>
+  <h2>Copy trading exists. <em>None of it crosses venues, and none of it is a sport.</em></h2>
+  <table>
+    <tr><th>Product</th><th>Model</th><th>Fee</th><th>Venue</th></tr>
+    <tr><td>Coinpilot</td><td>Self-custodial copy app</td><td>0.05%/fill + $1 activation</td><td>Hyperliquid only</td></tr>
+    <tr><td>Hyperdash</td><td>Analytics + copy</td><td>0.05% builder fee</td><td>Hyperliquid only</td></tr>
+    <tr><td>Dexly</td><td>Copy app</td><td>builder fee</td><td>Hyperliquid only</td></tr>
+    <tr><td>Hypertide</td><td>API-wallet copy</td><td>0.05%/fill</td><td>Hyperliquid only</td></tr>
+    <tr><td>HL vaults</td><td>Pooled, leader takes profit share</td><td>10% of profit</td><td>Hyperliquid only</td></tr>
+    <tr class="me"><td>Fade</td><td>Verified cross-venue rank + copy</td><td>≤10bps builder fee</td><td>HL + Lighter, adapter for more</td></tr>
+  </table>
+  <p class="src">Source: product docs and fee pages, verified 2026-12-02. Single-venue self-custodial copy at ~5bps is a commodity; the open gap is cross-venue verified rank with execution.</p>
+</section>
+
+<!-- 3 DATA PROOF -->
+<section class="slide" id="s3"><span class="num">03</span>
+  <h2>We read the venues directly. <em>139k+ traders, real fills, no screenshots.</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="#97fce3"><circle cx="12" cy="12" r="9"/></svg>Hyperliquid board</h3><div class="big">48,000</div><p>accounts on the official leaderboard file, 39.8MB, per-trader PnL / ROI / volume</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="#a78bfa"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Lighter board</h3><div class="big">91,624</div><p>accounts from the official pnlLeaderboard endpoint, code 200 live</p></div>
+    <div class="card"><h3>Top tracked PnL</h3><div class="big">$47.7M</div><p>top Lighter account PnL returned live by the adapter on 2026-12-02</p></div>
+  </div>
+  <p class="src">Source: stats-data.hyperliquid.xyz/Mainnet/leaderboard; mainnet.zklighter.elliot.ai/api/v1/pnlLeaderboard; api.hyperliquid.xyz/info userFillsByTime. All read live on 2026-12-02.</p>
+</section>
+
+<!-- 4 HOW IT WORKS -->
+<section class="slide" id="s4"><span class="num">04</span>
+  <h2>Follow a verified trader. <em>One signature, capped mandate, no custody.</em></h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><b>Pick a trader</b><span>Browse open-verified rank across venues. Every row links to real fill history.</span></div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="n">2</span><b>Sign a mandate</b><span>EIP-191 signature sets budget, max loss, per-trade cap, position limit. No keys shared.</span></div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="n">3</span><b>Agent executes</b><span>A derived agent wallet mirrors fills via HL approveAgent + approveBuilderFee. Trade-only power, cannot withdraw.</span></div>
+    <span class="arrow">→</span>
+    <div class="step"><span class="n">4</span><b>Watch or exit</b><span>Live position tracking, stale-fill protection, one-tap unfollow with the same signature.</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>Risk rails</h3><p>Budget cap · max-loss kill · per-trade size cap · max open positions · stale-event guard · flatten + retry on failure</p></div>
+    <div class="card"><h3>Honest windows</h3><p>Hyperliquid ranks on rolling 30d fills. Lighter reports a fixed all-time window and is labelled as such, never normalised into a fake 30d.</p></div>
+  </div>
+</section>
+
+<!-- 5 NORMAL USERS -->
+<section class="slide" id="s5"><span class="num">05</span>
+  <h2>DeFi for normal users. <em>The power of perp trading without learning perp trading.</em></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Who it serves</h3><p>Millions hold self-custody wallets and watch traders win on the timeline. They cannot evaluate venues, leverage, funding or liquidation, so they stay spectators.</p></div>
+    <div class="card"><h3>What they do</h3><p>Connect wallet, pick a verified leader, sign one capped mandate. That is the entire UX. No venue account, no API key, no position management.</p></div>
+    <div class="card"><h3>What they never touch</h3><p>Leverage, margin mode, TP/SL, funding rates, builder codes, venue APIs. The mandate engine and mirror loop carry it.</p></div>
+    <div class="card"><h3>What they keep</h3><p>Custody. Funds stay in their wallet under a trade-only delegation they can revoke with one signature. Verified rank is what makes that trust rational.</p></div>
+  </div>
+</section>
+
+<!-- 6 WEDGE -->
+<section class="slide" id="s6"><span class="num">06</span>
+  <h2>The wedge: <em>verified trader reputation as public infrastructure.</em></h2>
+  <table>
+    <tr><th></th><th>Krexa</th><th>Copy apps (Coinpilot, Hyperdash…)</th><th>Fade</th></tr>
+    <tr><td>Arena spectacle</td><td>Yes, paper trading, $25M/15d claimed</td><td>No</td><td class="me">Yes, real stakes only</td></tr>
+    <tr><td>Rank is real PnL</td><td>No, paper</td><td>Single venue, vendor-internal</td><td class="me">Cross-venue, recomputed from public fills, anyone can verify</td></tr>
+    <tr><td>Reputation is portable</td><td>Locked in their app</td><td>Locked in their app</td><td class="me">A trader's verified record compounds across venues and seasons</td></tr>
+    <tr><td>Follow execution</td><td>None</td><td>Yes, but trust is unverified</td><td class="me">One signed capped mandate, self-custody, revocable</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Why it compounds</h3><p>More verified traders → more credible ranks → more follower capital → traders must be listed to be fundable. The reputation graph is the moat; the leaderboard UI is just its front door.</p></div>
+    <div class="card"><h3>Why it is hard to copy</h3><p>Single-venue apps must rebuild rank pipelines, venue adapters and the verification story. Arena apps must move from paper to real fills and add self-custodial execution. Both start years behind the data we already serve live.</p></div>
+  </div>
+  <p class="src">Source: competitor map at research/competitors.md, verified 2026-12-02. Krexa figures are their own claims, marked claimed.</p>
+</section>
+
+<!-- 7 SPORT -->
+<section class="slide" id="s7"><span class="num">07</span>
+  <h2>Incumbents are utilities. <em>Arena is a sport.</em></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Open-verified rank</h3><p>Cross-venue rank normalised per venue (rank / venue max), computed from public fills. Anyone can recompute it.</p></div>
+    <div class="card"><h3>Seasons + rivalries</h3><p>Krexa's paper arena pulled a claimed $25M in 15 days. Ours runs on real stakes with real PnL on the line.</p></div>
+    <div class="card"><h3>Agent-class leaders</h3><p>Agents enter as first-class leaders. The agent-to-agent economy is the live attention meta of 2026.</p></div>
+    <div class="card"><h3>Multi-venue by design</h3><p>Venue adapter spec is stable. Hyperliquid live, Lighter live, Drift and Jupiter verified next in line.</p></div>
+  </div>
+  <p class="src">Source: Krexa official X post 2127795438673895863; perpsszn (read-only aggregation prior art, no execution). Research: research/competitors.md.</p>
+</section>
+
+<!-- 8 USERS -->
+<section class="slide" id="s8"><span class="num">08</span>
+  <h2>First users already trade billions self-custody. <em>They have addresses.</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>OneKey Perps cohort</h3><div class="big">$3.27B</div><p>traded on Hyperliquid via OneKey Perps by 2,858 self-custody traders</p></div>
+    <div class="card"><h3>First-timers</h3><div class="big">2,223</div><p>wallets placed their first OneKey trade in the measured period</p></div>
+    <div class="card"><h3>Displaced copy users</h3><div class="big">60-70k</div><p>Zignaly's copy-trading user base, homeless after the Z-Index pivot</p></div>
+  </div>
+  <div class="quote" style="margin-top:22px">"We put agents in the arena. They generated $25M+ in trading volume in just 15 days."<small>Krexa, official X post, verified 2026-12-02. Arena attention is proven; real-stakes copy is what we add.</small></div>
+</section>
+
+<!-- 9 MONEY -->
+<section class="slide" id="s9"><span class="num">09</span>
+  <h2>Builder fee on every routed order. <em>Revenue from order one.</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>Rate</h3><div class="big">≤10 bps</div><p>Hyperliquid builder code, max allowed on perps</p></div>
+    <div class="card"><h3>At $100M routed</h3><div class="big">$100K</div><p>direct venue-level fee, no token required</p></div>
+    <div class="card"><h3>Phase 2</h3><div class="big">20%</div><p>performance rake on copied profits, the Zignaly/Krexa norm</p></div>
+  </div>
+  <p class="src">Source: Hyperliquid builder-fee spec (max 10bps perps); Zignaly and Krexa published profit-share norms.</p>
+</section>
+
+<!-- 10 GO TO MARKET -->
+<section class="slide" id="s10"><span class="num">10</span>
+  <h2>Marketing is the data. <em>Every week we publish verified rankings.</em></h2>
+  <table>
+    <tr><th>Channel</th><th>First action</th><th>Cost</th><th>Target</th></tr>
+    <tr><td>Weekly verified board</td><td>Publish cross-venue rank movers, tag the traders</td><td>$0</td><td>Traders repost their own rank</td></tr>
+    <tr><td>Reply to manual copiers</td><td>Answer people copying wallets by hand, in-thread, with data</td><td>$0</td><td>3 real replies in 7 days</td></tr>
+    <tr><td>Agent-class open</td><td>Builders register agents as leaders; agent leaderboard is a category</td><td>$0</td><td>First agent leader live</td></tr>
+    <tr><td>Venue additions</td><td>Each new adapter (Drift, Jupiter) is a news cycle</td><td>$0</td><td>Adapter #3 shipped</td></tr>
+  </table>
+  <p class="src">Source: gtm/fade/LAUNCH.md, USERS.md, DEMAND.md.</p>
+</section>
+
+<!-- 11 TRACTION / ASKS -->
+<section class="slide" id="s11"><span class="num">11</span>
+  <h2>Live now: cross-venue leaderboard. <em>Next: one verified copied order.</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>Shipped</h3><p>HL + Lighter adapters live · 200 merged rows · rank-normalised all view · 87 server tests green · venue tabs + honest windows</p></div>
+    <div class="card"><h3>Next gate</h3><p>One end-to-end testnet copy: signed mandate → agent order → position verified by polling to terminal state</p></div>
+    <div class="card"><h3>Day-30 number</h3><p>Outside followers still in after 30 days. Every tranche of work is released against it.</p></div>
+  </div>
+  <div class="card" style="max-width:1000px;margin-top:14px">
+    <h3>What we want</h3>
+    <p style="font-size:14px;color:var(--fg)">Ecosystem listing on venue and wallet directories · reposts of the weekly verified board · intros to perp communities with active copy-follow users.</p>
+  </div>
+  <div class="foot"><span>github.com/kamalbuilds</span><span>Kamal, founder</span><span>deck generated 2026-12-02</span></div>
+</section>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const nav=document.getElementById('nav');
+  slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+(i+1);a.onclick=e=>{e.preventDefault();s.scrollIntoView({behavior:'smooth'})};nav.appendChild(a)});
+  const dots=[...nav.children];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i));history.replaceState(null,'','#'+(i+1))}}),{threshold:.5});
+  const h=parseInt(location.hash.slice(1),10);
+  if(h>=1&&h<=slides.length)slides[h-1].scrollIntoView();
+  slides.forEach(s=>io.observe(s));
+  addEventListener('keydown',e=>{const i=slides.findIndex(s=>Math.abs(s.getBoundingClientRect().top)<innerHeight/2);
+    if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();(slides[i+1]||slides[i]).scrollIntoView({behavior:'smooth'})}
+    if(e.key==='ArrowUp'){e.preventDefault();(slides[i-1]||slides[0]).scrollIntoView({behavior:'smooth'})}});
+</script>
+</body>
+</html>
